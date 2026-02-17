@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Work Page</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="navbar">
+    <a href="/">Home</a>
+    <a href="/work.html">Work</a>
+</div>
+
+<h2>System Information</h2>
+
+<button onclick="getTotalMemory()">Total Memory</button>
+<button onclick="getFreeMemory()">Free Memory</button>
+<button onclick="getUserInfo()">User Info</button>
+<button onclick="getCpuArch()">CPU Architecture</button>
+
+<p id="result"></p>
+
+<script>
+function getTotalMemory() {
+    fetch('/api/total-memory')
+        .then(res => res.json())
+        .then(data => {
+            document.getElementById("result").innerText = 
+                "Total Memory: " + data.totalMemory;
+        });
+}
+
+function getFreeMemory() {
+    fetch('/api/free-memory')
+        .then(res => res.json())
+        .then(data => {
+            document.getElementById("result").innerText = 
+                "Free Memory: " + data.freeMemory;
+        });
+}
+
+function getUserInfo() {
+    fetch('/api/user-info')
+        .then(res => res.json())
+        .then(data => {
+            document.getElementById("result").innerText = 
+                "User: " + data.username;
+        });
+}
+
+function getCpuArch() {
+    fetch('/api/cpu-arch')
+        .then(res => res.json())
+        .then(data => {
+            document.getElementById("result").innerText = 
+                "CPU Architecture: " + data.cpuArchitecture;
+        });
+}
+</script>
+
+</body>
+</html>
